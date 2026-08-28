@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>임준출육 출산예정일 계산기</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    background: linear-gradient(180deg, #fdf6f0 0%, #f7ebe3 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 24px 16px 40px;
+  }
+  .container {
+    width: 100%;
+    max-width: 420px;
+  }
+  .title {
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: #6b4a3a;
+    margin-bottom: 6px;
+    letter-spacing: -0.3px;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 13px;
+    color: #a98b78;
+    margin-bottom: 24px;
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 24px 20px;
+    box-shadow: 0 8px 24px rgba(107, 74, 58, 0.08);
+  }
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #7a5c4a;
+    margin-bottom: 8px;
+  }
+  input[type="date"] {
+    width: 100%;
+    padding: 14px;
+    border: 1.5px solid #eaddd2;
+    border-radius: 12px;
+    font-size: 16px;
+    color: #4a3628;
+    background: #fdf9f6;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input[type="date"]:focus {
+    border-color: #d9a893;
+  }
+  .required-mark {
+    color: #d9705a;
+    font-weight: 700;
+  }
+  .optional-mark {
+    color: #c2ab9c;
+    font-weight: 500;
+    font-size: 12px;
+  }
+  .optional-section {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px dashed #eaddd2;
+  }
+  .optional-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #a98b78;
+    margin-bottom: 12px;
+  }
+  .row-2col {
+    display: flex;
+    gap: 10px;
+  }
+  .row-2col > div {
+    flex: 1;
+  }
+  input[type="number"] {
+    width: 100%;
+    padding: 14px;
+    border: 1.5px solid #eaddd2;
+    border-radius: 12px;
+    font-size: 16px;
+    color: #4a3628;
+    background: #fdf9f6;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input[type="number"]:focus {
+    border-color: #d9a893;
+  }
+  .field-block {
+    margin-bottom: 14px;
+  }
+  .field-block:last-child {
+    margin-bottom: 0;
+  }
+  button {
+    width: 100%;
+    margin-top: 16px;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #e3a88f 0%, #d99080 100%);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  button:active {
+    opacity: 0.85;
+  }
+  .result {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px dashed #eaddd2;
+    display: none;
+  }
+  .result.show {
+    display: block;
+  }
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+  }
+  .result-label {
+    font-size: 13px;
+    color: #a98b78;
+  }
+  .result-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #6b4a3a;
+  }
+  .result-value.big {
+    font-size: 22px;
+    color: #d9705a;
+  }
+  .dday {
+    text-align: center;
+    margin-top: 4px;
+    padding: 14px;
+    background: #fdf1ec;
+    border-radius: 14px;
+  }
+  .dday .num {
+    font-size: 26px;
+    font-weight: 800;
+    color: #d9705a;
+  }
+  .dday .label {
+    font-size: 12px;
+    color: #a98b78;
+    margin-top: 2px;
+  }
+  .kakao-link {
+    display: block;
+    text-align: center;
+    margin-top: 24px;
+    font-size: 10px;
+    color: #c2ab9c;
+    text-decoration: underline;
+  }
+  .footer {
+    text-align: center;
+    margin-top: 6px;
+    font-size: 11px;
+    color: #c2ab9c;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="title">임준출육 출산예정일 계산기</div>
+  <div class="subtitle">마지막 생리 시작일로 예정일과 주수를 확인하세요</div>
+
+  <div class="card">
+    <label for="lmp">마지막 생리 시작일 <span class="required-mark">*필수</span></label>
+    <input type="date" id="lmp">
+
+    <div class="optional-section">
+      <div class="optional-title">초음파 기준 계산 <span class="optional-mark">(선택)</span></div>
+      <div class="field-block">
+        <label for="usDate">초음파 검사일</label>
+        <input type="date" id="usDate">
+      </div>
+      <div class="field-block row-2col">
+        <div>
+          <label for="usWeek">검사 당시 주수</label>
+          <input type="number" id="usWeek" min="0" max="42" placeholder="주">
+        </div>
+        <div>
+          <label for="usDay">검사 당시 일수</label>
+          <input type="number" id="usDay" min="0" max="6" placeholder="일">
+        </div>
+      </div>
+    </div>
+
+    <button onclick="calculate()">계산하기</button>
+
+    <div class="result" id="result">
+      <div class="dday">
+        <div class="num" id="ddayText">D-0</div>
+        <div class="label">출산예정일까지</div>
+      </div>
+      <div class="result-row">
+        <span class="result-label">출산예정일 (최종 생리일 기준)</span>
+        <span class="result-value big" id="dueDate">-</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">오늘 기준 임신 주수</span>
+        <span class="result-value" id="weekText">-</span>
+      </div>
+      <div class="result-row" id="usDueRow" style="display:none;">
+        <span class="result-label">출산예정일 (초음파 기준)</span>
+        <span class="result-value big" id="usDueDate">-</span>
+      </div>
+    </div>
+  </div>
+
+  <a class="kakao-link" href="https://open.kakao.com/o/gRFpJQdi" target="_blank" rel="noopener">임준출육 채팅방 바로가기</a>
+  <div class="footer">
+    © IMJUNCHULYUK 곰곰. All content is protected by copyright.
+  </div>
+</div>
+
+<script>
+function formatDate(dt) {
+  const y = dt.getFullYear();
+  const m = String(dt.getMonth() + 1).padStart(2, '0');
+  const d = String(dt.getDate()).padStart(2, '0');
+  return `${y}.${m}.${d}`;
+}
+
+function calculate() {
+  const lmpInput = document.getElementById('lmp').value;
+  if (!lmpInput) {
+    alert('마지막 생리 시작일을 입력해 주세요.');
+    return;
+  }
+
+  const lmp = new Date(lmpInput);
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  lmp.setHours(0,0,0,0);
+
+  const dueDate = new Date(lmp.getTime() + 280 * 24 * 60 * 60 * 1000);
+
+  const diffDaysFromLmp = Math.floor((today - lmp) / (24 * 60 * 60 * 1000));
+  const week = Math.floor(diffDaysFromLmp / 7);
+  const day = diffDaysFromLmp % 7;
+
+  const diffToDue = Math.ceil((dueDate - today) / (24 * 60 * 60 * 1000));
+
+  document.getElementById('dueDate').textContent = formatDate(dueDate);
+  document.getElementById('weekText').textContent = week < 0 ? '임신 전' : `${week}주 ${day}일`;
+  document.getElementById('ddayText').textContent = diffToDue >= 0 ? `D-${diffToDue}` : `D+${Math.abs(diffToDue)}`;
+
+  // 초음파 기준 계산 (선택 입력)
+  const usDateInput = document.getElementById('usDate').value;
+  const usWeekInput = document.getElementById('usWeek').value;
+  const usDayInput = document.getElementById('usDay').value;
+  const usDueRow = document.getElementById('usDueRow');
+
+  if (usDateInput && usWeekInput !== '') {
+    const usDate = new Date(usDateInput);
+    usDate.setHours(0,0,0,0);
+    const usWeek = parseInt(usWeekInput, 10) || 0;
+    const usDay = usDayInput !== '' ? (parseInt(usDayInput, 10) || 0) : 0;
+    const gestationDaysAtScan = usWeek * 7 + usDay;
+    const usDueDate = new Date(usDate.getTime() + (280 - gestationDaysAtScan) * 24 * 60 * 60 * 1000);
+
+    document.getElementById('usDueDate').textContent = formatDate(usDueDate);
+    usDueRow.style.display = 'flex';
+  } else {
+    usDueRow.style.display = 'none';
+  }
+
+  document.getElementById('result').classList.add('show');
+}
+</script>
+</body>
+</html>
